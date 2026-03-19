@@ -73,7 +73,7 @@ export default function Home() {
     <Layout>
       {/* HERO SECTION */}
       <section 
-        className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden"
+        className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center pt-20 overflow-hidden"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -138,7 +138,7 @@ export default function Home() {
                   </span>
                 </div>
                 
-                <h1 className="text-5xl sm:text-6xl md:text-8xl font-display text-white mb-6 leading-[0.9] text-shadow-lg">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display text-white mb-4 sm:mb-6 leading-[1.0] sm:leading-[0.95] text-shadow-lg">
                   {heroSlides[activeSlide].headline.toUpperCase()} <br/>
                   <span className="text-primary">{heroSlides[activeSlide].headlineAccent.toUpperCase()}</span>.
                 </h1>
@@ -279,6 +279,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* OUR PROCESS */}
+      <section className="py-24 bg-background relative bg-grid-pattern">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="How We Work" subtitle="Our Process" centered />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-16 relative">
+            <div className="absolute top-8 left-0 right-0 h-px bg-border hidden lg:block" style={{ top: '2.5rem' }} />
+            {[
+              { step: "01", title: "Initial Consultation", desc: "Share your project scope, site details, and timeline with our engineering team." },
+              { step: "02", title: "Lift Planning & Study", desc: "We prepare a detailed lifting plan, engineering study, and equipment selection." },
+              { step: "03", title: "Equipment Mobilization", desc: "Our certified crew mobilizes the equipment to your site fully prepared and on time." },
+              { step: "04", title: "Safe Execution", desc: "Lift operations are carried out with full supervision and post-job reporting." },
+            ].map((p, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
+                className="relative text-center group"
+              >
+                <div className="w-16 h-16 mx-auto mb-6 bg-background border-2 border-border group-hover:border-primary transition-colors flex items-center justify-center relative z-10">
+                  <span className="font-number text-2xl text-primary">{p.step}</span>
+                </div>
+                <h3 className="font-display text-lg text-white mb-3 uppercase">{p.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* EQUIPMENT PREVIEW */}
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -334,18 +365,161 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CLIENT TRUST */}
-      <section className="py-20 border-y border-border bg-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-bold tracking-widest text-muted-foreground uppercase mb-10">
-            Trusted by <span className="font-number text-lg text-white">200+</span> Projects across the UAE
-          </p>
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-50">
-            {['EMAAR', 'NAKHEEL', 'DAMAC', 'ARABTEC', 'DEWA', 'RTA'].map((client, i) => (
-              <div key={i} className="text-2xl md:text-4xl font-display font-bold text-white tracking-widest">
-                {client}
-              </div>
+      {/* TESTIMONIALS */}
+      <section className="py-24 bg-secondary relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="What Our Clients Say" subtitle="Client Testimonials" centered />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            {[
+              {
+                quote: "Top Cranes delivered a complex 500-ton lift on schedule with zero incidents. Their engineering team's professionalism is unmatched in Dubai.",
+                author: "Ahmed Al Rashid",
+                role: "Project Director, Emaar Properties",
+                rating: 5,
+              },
+              {
+                quote: "We've worked with Top Cranes on over 30 infrastructure projects. Their fleet reliability and responsive support team have never let us down.",
+                author: "Mark Thompson",
+                role: "Operations Manager, Arabtec Construction",
+                rating: 5,
+              },
+              {
+                quote: "From lift planning to execution, every detail was handled expertly. Top Cranes set the benchmark for crane rental services in the UAE.",
+                author: "Khalid bin Saeed",
+                role: "Senior Engineer, DEWA",
+                rating: 5,
+              },
+            ].map((t, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="bg-background border border-border p-8 flex flex-col relative group hover:border-primary/40 transition-colors"
+              >
+                <div className="flex mb-4">
+                  {Array.from({ length: t.rating }).map((_, si) => (
+                    <svg key={si} className="w-4 h-4 text-primary fill-current" viewBox="0 0 24 24">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  ))}
+                </div>
+                <div className="absolute top-6 right-8 text-6xl text-primary/10 font-display leading-none select-none">"</div>
+                <p className="text-muted-foreground text-sm leading-relaxed flex-grow mb-6 italic">
+                  "{t.quote}"
+                </p>
+                <div className="border-t border-border pt-4">
+                  <div className="font-bold text-white text-sm">{t.author}</div>
+                  <div className="text-primary text-xs tracking-wider uppercase mt-0.5">{t.role}</div>
+                </div>
+              </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS STRIP */}
+      <section className="py-16 bg-primary relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/10" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-0 md:divide-x md:divide-black/20">
+            {[
+              { num: "15+", label: "Years in UAE" },
+              { num: "50+", label: "Heavy Equipment Units" },
+              { num: "200+", label: "Projects Completed" },
+              { num: "24/7", label: "Operational Support" },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="text-center px-4 sm:px-8"
+              >
+                <div className="font-number text-5xl sm:text-6xl text-black leading-none mb-2">{stat.num}</div>
+                <div className="text-black/70 font-semibold uppercase tracking-widest text-xs sm:text-sm">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TRUSTED PARTNERS */}
+      <section className="py-20 bg-[#050505] border-y border-white/5 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-bold tracking-[0.25em] text-white/30 uppercase mb-12">
+            Trusted by Dubai's Leading Developers & Authorities
+          </p>
+          <div className="relative">
+            {/* Fade edges */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none" />
+            <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-8 sm:gap-x-16">
+              {[
+                {
+                  name: "EMAAR",
+                  sub: "PROPERTIES",
+                  accent: "#FFD700",
+                },
+                {
+                  name: "NAKHEEL",
+                  sub: "DUBAI",
+                  accent: "#00A19D",
+                },
+                {
+                  name: "DAMAC",
+                  sub: "PROPERTIES",
+                  accent: "#C8A96E",
+                },
+                {
+                  name: "ARABTEC",
+                  sub: "CONSTRUCTION",
+                  accent: "#E63946",
+                },
+                {
+                  name: "DEWA",
+                  sub: "DUBAI ELECTRICITY",
+                  accent: "#2DC653",
+                },
+                {
+                  name: "RTA",
+                  sub: "DUBAI ROADS",
+                  accent: "#007DC5",
+                },
+                {
+                  name: "MERAAS",
+                  sub: "HOLDING",
+                  accent: "#8B5CF6",
+                },
+                {
+                  name: "ALDAR",
+                  sub: "PROPERTIES",
+                  accent: "#F97316",
+                },
+              ].map((client, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.07 }}
+                  className="group flex flex-col items-center cursor-default select-none"
+                >
+                  <div
+                    className="font-display text-xl sm:text-2xl font-bold tracking-[0.15em] text-white/25 group-hover:text-white/70 transition-colors duration-300"
+                    style={{ letterSpacing: '0.12em' }}
+                  >
+                    {client.name}
+                  </div>
+                  <div className="text-[8px] tracking-[0.3em] text-white/15 group-hover:text-white/40 transition-colors duration-300 uppercase mt-0.5">
+                    {client.sub}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

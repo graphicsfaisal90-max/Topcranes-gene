@@ -94,23 +94,36 @@ export function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden w-10 h-8 flex flex-col justify-center items-end cursor-pointer group space-y-1.5"
+              className="lg:hidden relative z-50 flex flex-col justify-center items-end gap-[6px] w-12 h-12 p-2.5 rounded-sm hover:bg-white/10 transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
-              <motion.span 
-                animate={isMobileMenuOpen ? {rotate:45, y: 8, width:'100%'} : {rotate:0, y:0, width:'100%'}} 
-                className="block h-0.5 bg-white origin-left transition-colors group-hover:bg-primary" 
-                style={{width: '100%'}} 
+              <motion.span
+                animate={isMobileMenuOpen
+                  ? { rotate: 45, y: 9, width: '100%' }
+                  : { rotate: 0, y: 0, width: '100%' }
+                }
+                transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                className="block h-[2px] bg-white origin-center"
+                style={{ width: '100%' }}
               />
-              <motion.span 
-                animate={isMobileMenuOpen ? {opacity:0, scaleX:0} : {opacity:1, scaleX:1}} 
-                className="block h-0.5 bg-white" 
-                style={{width: '75%'}} 
+              <motion.span
+                animate={isMobileMenuOpen
+                  ? { opacity: 0, scaleX: 0 }
+                  : { opacity: 1, scaleX: 1 }
+                }
+                transition={{ duration: 0.2 }}
+                className="block h-[2px] bg-white"
+                style={{ width: '70%' }}
               />
-              <motion.span 
-                animate={isMobileMenuOpen ? {rotate:-45, y:-8, width:'100%'} : {rotate:0, y:0, width:'100%'}} 
-                className="block h-0.5 bg-white origin-left transition-colors group-hover:bg-primary" 
-                style={{width: '50%'}} 
+              <motion.span
+                animate={isMobileMenuOpen
+                  ? { rotate: -45, y: -9, width: '100%' }
+                  : { rotate: 0, y: 0, width: '40%' }
+                }
+                transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                className="block h-[2px] bg-white origin-center"
+                style={{ width: '40%' }}
               />
             </button>
           </div>
