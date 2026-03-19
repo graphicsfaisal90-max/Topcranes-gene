@@ -8,3 +8,32 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ContactSubmission {
+  /**
+   * @minLength 1
+   * @maxLength 200
+   */
+  name: string;
+  /**
+   * @minLength 1
+   * @maxLength 50
+   */
+  phone: string;
+  /** @maxLength 255 */
+  email: string;
+  /**
+   * @minLength 1
+   * @maxLength 5000
+   */
+  message: string;
+}
+
+export interface ContactSubmissionResponse {
+  id: number;
+  message: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "TOP CRANES GENERAL TRANSPORT LLC"
+version = "1.0.0"
+id = "artifacts/top-cranes"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19781
+
+[services.development]
+run = "pnpm --filter @workspace/top-cranes run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/top-cranes", "run", "build" ]
+publicDir = "artifacts/top-cranes/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19781"
+BASE_PATH = "/"

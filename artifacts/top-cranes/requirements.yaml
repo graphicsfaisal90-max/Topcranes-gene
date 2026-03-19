@@ -1,0 +1,27 @@
+packages:
+  "framer-motion": "Scroll animations and page transitions"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod validation for react-hook-form"
+  "clsx": "Utility for conditionally joining classNames"
+  "tailwind-merge": "Utility to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/top-cranes/public/images/hero-bg.png"
+    description: "Dramatic cinematic shot of Dubai skyline at night with large yellow construction cranes silhouetted, highly professional, industrial premium aesthetic, 4k"
+    aspect_ratio: "16:9"
+  - path: "artifacts/top-cranes/public/images/about-bg.png"
+    description: "Massive heavy transport multi-axle truck carrying an oversized industrial module, high contrast, dark atmospheric lighting, yellow accents"
+    aspect_ratio: "16:9"
+  - path: "artifacts/top-cranes/public/images/crane-crawler.png"
+    description: "Massive golden yellow crawler crane lifting heavy steel on a modern construction site, dark cinematic aesthetic, high contrast"
+    aspect_ratio: "4:3"
+  - path: "artifacts/top-cranes/public/images/crane-tower.png"
+    description: "Yellow tower crane reaching into the dark night sky, illuminated by dramatic industrial spotlights, high resolution"
+    aspect_ratio: "3:4"
+  - path: "artifacts/top-cranes/public/images/project-1.png"
+    description: "Heavy lifting operation at a bustling shipping port at night, yellow cranes and dark blue containers, premium industrial photography"
+    aspect_ratio: "16:9"
+
+notes:
+  - Backend uses @workspace/api-client-react for TanStack Query hooks.
+  - Form submission expects POST /api/contact matching ContactSubmission schema.

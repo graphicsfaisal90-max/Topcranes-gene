@@ -14,3 +14,22 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Stores a contact form submission from the website
+ * @summary Submit contact form
+ */
+export const submitContactBodyNameMax = 200;
+
+export const submitContactBodyPhoneMax = 50;
+
+export const submitContactBodyEmailMax = 255;
+
+export const submitContactBodyMessageMax = 5000;
+
+export const SubmitContactBody = zod.object({
+  name: zod.string().min(1).max(submitContactBodyNameMax),
+  phone: zod.string().min(1).max(submitContactBodyPhoneMax),
+  email: zod.string().email().max(submitContactBodyEmailMax),
+  message: zod.string().min(1).max(submitContactBodyMessageMax),
+});
