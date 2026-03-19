@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { motion, AnimatePresence } from "framer-motion";
