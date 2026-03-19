@@ -6,14 +6,14 @@ import { Link } from "wouter";
 import { ArrowRight, Weight, Gauge } from "lucide-react";
 
 const equipmentList = [
-  { id: 1, name: "Mobile Crane", capacity: "50 Ton", desc: "Versatile and fast-deploying for general lifting tasks.", type: "Mobile" },
-  { id: 2, name: "Tower Crane", capacity: "12 Ton", desc: "High-reach capability for high-rise construction.", type: "Tower" },
-  { id: 3, name: "Crawler Crane", capacity: "200 Ton", desc: "Heavy lifting with mobility on challenging terrain.", type: "Crawler" },
-  { id: 4, name: "All-Terrain Crane", capacity: "100 Ton", desc: "Combines road mobility with off-road capability.", type: "Mobile" },
-  { id: 5, name: "Rough Terrain Crane", capacity: "75 Ton", desc: "Compact design for tight spaces and unpaved sites.", type: "Mobile" },
-  { id: 6, name: "Hydraulic Gantry", capacity: "500 Ton", desc: "Specialized for extreme heavy lifting in confined spaces.", type: "Specialized" },
-  { id: 7, name: "Telescopic Handler", capacity: "25 Ton", desc: "Material handling and placement on job sites.", type: "Support" },
-  { id: 8, name: "Lattice Boom Crane", capacity: "350 Ton", desc: "Maximum lifting capacity for industrial installations.", type: "Crawler" },
+  { id: 1, name: "Mobile Crane", capacity: "50 Ton", desc: "Versatile and fast-deploying for general lifting tasks.", type: "Mobile", img: "crane-crawler.png" },
+  { id: 2, name: "Tower Crane", capacity: "12 Ton", desc: "High-reach capability for high-rise construction.", type: "Tower", img: "crane-tower.png" },
+  { id: 3, name: "Crawler Crane", capacity: "200 Ton", desc: "Heavy lifting with mobility on challenging terrain.", type: "Crawler", img: "crane-crawler.png" },
+  { id: 4, name: "All-Terrain Crane", capacity: "100 Ton", desc: "Combines road mobility with off-road capability.", type: "Mobile", img: "project-1.png" },
+  { id: 5, name: "Rough Terrain Crane", capacity: "75 Ton", desc: "Compact design for tight spaces and unpaved sites.", type: "Mobile", img: "crane-tower.png" },
+  { id: 6, name: "Hydraulic Gantry", capacity: "500 Ton", desc: "Specialized for extreme heavy lifting in confined spaces.", type: "Specialized", img: "crane-crawler.png" },
+  { id: 7, name: "Telescopic Handler", capacity: "25 Ton", desc: "Material handling and placement on job sites.", type: "Support", img: "project-1.png" },
+  { id: 8, name: "Lattice Boom Crane", capacity: "350 Ton", desc: "Maximum lifting capacity for industrial installations.", type: "Crawler", img: "crane-tower.png" },
 ];
 
 export default function Equipment() {
@@ -37,15 +37,18 @@ export default function Equipment() {
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 className="bg-card border border-border group hover:border-primary/50 transition-all flex flex-col h-full"
               >
-                {/* Image Placeholder */}
-                <div className="aspect-[4/3] bg-secondary relative overflow-hidden flex items-center justify-center p-6 text-center">
+                {/* Equipment Image */}
+                <div className="aspect-[4/3] bg-secondary relative overflow-hidden">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/${item.img}`}
+                    alt={item.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
-                  <div className="relative z-20">
-                    <h4 className="text-3xl font-display text-white/20 group-hover:text-primary/40 transition-colors uppercase">
-                      {item.type}
-                    </h4>
+                  <div className="absolute bottom-3 left-3 z-20">
+                    <span className="text-xs font-bold tracking-widest uppercase text-white/60">{item.type}</span>
                   </div>
-                  {/* Overlay tags */}
+                  {/* Capacity badge */}
                   <div className="absolute top-4 right-4 z-20">
                     <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-1 uppercase tracking-wider">
                       {item.capacity}
