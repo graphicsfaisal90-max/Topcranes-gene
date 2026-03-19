@@ -57,7 +57,7 @@ export default function About() {
               { num: "500+", label: "Satisfied Clients" },
             ].map((stat, i) => (
               <div key={i}>
-                <div className="text-4xl md:text-6xl font-display text-primary-foreground mb-2">{stat.num}</div>
+                <div className="text-4xl md:text-6xl font-number text-primary-foreground mb-2">{stat.num}</div>
                 <div className="text-sm font-bold text-primary-foreground/80 uppercase tracking-widest">{stat.label}</div>
               </div>
             ))}

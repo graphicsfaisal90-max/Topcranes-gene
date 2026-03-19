@@ -50,7 +50,7 @@ export default function Equipment() {
                   </div>
                   {/* Capacity badge */}
                   <div className="absolute top-4 right-4 z-20">
-                    <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-1 uppercase tracking-wider">
+                    <span className="bg-primary text-primary-foreground text-xs font-number px-2 py-1 uppercase tracking-wider text-base">
                       {item.capacity}
                     </span>
                   </div>

@@ -5,10 +5,10 @@ export function Footer() {
   return (
     <footer className="bg-[#050505] border-t border-border pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           
           {/* Company Info */}
-          <div className="space-y-6">
+          <div className="space-y-6 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="flex flex-col inline-block">
               <span className="font-display text-3xl font-bold tracking-wider text-white leading-none">
                 TOP<span className="text-primary">CRANES</span>
@@ -114,11 +114,11 @@ export function Footer() {
 
         </div>
 
-        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
           <p className="text-xs text-muted-foreground mb-4 md:mb-0">
             &copy; {new Date().getFullYear()} TOP CRANES GENERAL TRANSPORT LLC. All Rights Reserved.
           </p>
-          <div className="flex space-x-6 text-xs text-muted-foreground">
+          <div className="flex space-x-6 text-xs text-muted-foreground justify-center md:justify-end">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
           </div>
