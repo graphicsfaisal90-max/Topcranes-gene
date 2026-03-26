@@ -447,79 +447,55 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUSTED PARTNERS */}
-      <section className="py-20 bg-[#050505] border-y border-white/5 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-bold tracking-[0.25em] text-white/30 uppercase mb-12">
-            Trusted by Dubai's Leading Developers & Authorities
-          </p>
-          <div className="relative">
-            {/* Fade edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none" />
-            <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-8 sm:gap-x-16">
-              {[
-                {
-                  name: "EMAAR",
-                  sub: "PROPERTIES",
-                  accent: "#FFD700",
-                },
-                {
-                  name: "NAKHEEL",
-                  sub: "DUBAI",
-                  accent: "#00A19D",
-                },
-                {
-                  name: "DAMAC",
-                  sub: "PROPERTIES",
-                  accent: "#C8A96E",
-                },
-                {
-                  name: "ARABTEC",
-                  sub: "CONSTRUCTION",
-                  accent: "#E63946",
-                },
-                {
-                  name: "DEWA",
-                  sub: "DUBAI ELECTRICITY",
-                  accent: "#2DC653",
-                },
-                {
-                  name: "RTA",
-                  sub: "DUBAI ROADS",
-                  accent: "#007DC5",
-                },
-                {
-                  name: "MERAAS",
-                  sub: "HOLDING",
-                  accent: "#8B5CF6",
-                },
-                {
-                  name: "ALDAR",
-                  sub: "PROPERTIES",
-                  accent: "#F97316",
-                },
-              ].map((client, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.07 }}
-                  className="group flex flex-col items-center cursor-default select-none"
-                >
-                  <div
-                    className="font-display text-xl sm:text-2xl font-bold tracking-[0.15em] text-white/25 group-hover:text-white/70 transition-colors duration-300"
-                    style={{ letterSpacing: '0.12em' }}
-                  >
-                    {client.name}
-                  </div>
-                  <div className="text-[8px] tracking-[0.3em] text-white/15 group-hover:text-white/40 transition-colors duration-300 uppercase mt-0.5">
-                    {client.sub}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+      {/* TRUSTED PARTNERS — infinite auto-scroll logo strip */}
+      <section className="py-16 bg-[#050505] border-y border-white/5 overflow-hidden">
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center text-xs font-bold tracking-[0.25em] text-white/30 uppercase mb-10"
+        >
+          Trusted by UAE's Leading Developers &amp; Authorities
+        </motion.p>
+
+        {/* Marquee track */}
+        <div className="relative">
+          {/* Fade-edge masks */}
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 z-10 bg-gradient-to-r from-[#050505] to-transparent" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 z-10 bg-gradient-to-l from-[#050505] to-transparent" />
+
+          {/* The scrolling row — duplicated for seamless loop */}
+          <div className="animate-marquee flex items-center gap-0">
+            {[
+              { src: `${import.meta.env.BASE_URL}images/logo-emaar.png`,   alt: "Emaar Properties",                 w: 100 },
+              { src: `${import.meta.env.BASE_URL}images/logo-arabtec.png`, alt: "Arabtec Construction",             w: 110 },
+              { src: `${import.meta.env.BASE_URL}images/logo-damac.png`,   alt: "DAMAC Properties",                 w: 130 },
+              { src: `${import.meta.env.BASE_URL}images/logo-nakheel.png`, alt: "Nakheel",                         w: 90  },
+              { src: `${import.meta.env.BASE_URL}images/logo-aldar.png`,   alt: "Aldar Properties",                w: 90  },
+              { src: `${import.meta.env.BASE_URL}images/logo-rta.png`,     alt: "Roads & Transport Authority",     w: 120 },
+              { src: `${import.meta.env.BASE_URL}images/logo-dewa.png`,    alt: "Dubai Electricity & Water Authority", w: 90 },
+              /* duplicate for seamless loop */
+              { src: `${import.meta.env.BASE_URL}images/logo-emaar.png`,   alt: "Emaar Properties",                 w: 100 },
+              { src: `${import.meta.env.BASE_URL}images/logo-arabtec.png`, alt: "Arabtec Construction",             w: 110 },
+              { src: `${import.meta.env.BASE_URL}images/logo-damac.png`,   alt: "DAMAC Properties",                 w: 130 },
+              { src: `${import.meta.env.BASE_URL}images/logo-nakheel.png`, alt: "Nakheel",                         w: 90  },
+              { src: `${import.meta.env.BASE_URL}images/logo-aldar.png`,   alt: "Aldar Properties",                w: 90  },
+              { src: `${import.meta.env.BASE_URL}images/logo-rta.png`,     alt: "Roads & Transport Authority",     w: 120 },
+              { src: `${import.meta.env.BASE_URL}images/logo-dewa.png`,    alt: "Dubai Electricity & Water Authority", w: 90 },
+            ].map((logo, i) => (
+              <div
+                key={i}
+                className="flex-shrink-0 flex items-center justify-center px-10 sm:px-14 group"
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  style={{ width: logo.w, height: 64, objectFit: "contain" }}
+                  className="grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 select-none"
+                  draggable={false}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

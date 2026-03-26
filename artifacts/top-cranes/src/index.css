@@ -121,4 +121,17 @@
     letter-spacing: -0.015em;
     font-variant-numeric: tabular-nums;
   }
+
+  /* Infinite marquee for partner logo strip */
+  @keyframes marquee-ltr {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee-ltr 28s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
 }
