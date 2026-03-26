@@ -3,7 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/ui/PageHero";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Phone, Gauge, Ruler, Weight, Zap, Move, MoveHorizontal } from "lucide-react";
+import { ArrowRight, Phone, Gauge, Ruler, Weight, Zap } from "lucide-react";
 
 type CraneType = "All-Terrain" | "Crawler" | "Tower" | "Rough Terrain";
 
@@ -210,8 +210,8 @@ const typeColors: Record<CraneType, string> = {
 const specLabels: Array<{ key: keyof CraneSpec; label: string; icon: React.ElementType }> = [
   { key: "maxCapacity", label: "Max Capacity", icon: Gauge },
   { key: "maxBoomLength", label: "Max Boom Length", icon: Ruler },
-  { key: "travelLength", label: "Travel Length", icon: Move },
-  { key: "travelWidth", label: "Travel Width", icon: MoveHorizontal },
+  { key: "travelLength", label: "Travel Length", icon: Ruler },
+  { key: "travelWidth", label: "Travel Width", icon: Ruler },
   { key: "operatingWeight", label: "Operating Weight", icon: Weight },
   { key: "driveSystem", label: "Drive System", icon: Zap },
 ];
@@ -330,7 +330,7 @@ export default function Cranes() {
                         {crane.flagship && (
                           <div className="absolute top-0 right-0 z-20">
                             <div className="bg-primary text-primary-foreground font-number text-xs font-bold tracking-[0.2em] uppercase px-3 py-1.5">
-                              Flagship
+                              FLAGSHIP
                             </div>
                           </div>
                         )}
