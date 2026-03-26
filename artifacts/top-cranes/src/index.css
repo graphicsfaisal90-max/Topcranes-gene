@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -8,7 +8,7 @@
 @theme inline {
   --font-sans: 'Manrope', sans-serif;
   --font-display: 'Playfair Display', serif;
-  --font-number: 'Montserrat', sans-serif;
+  --font-number: "Helvetica Now", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -113,10 +113,12 @@
     background-size: 40px 40px;
   }
 
+  /* Base: Helvetica Now Regular — for phone numbers, secondary figures, small labels.
+     Heading/stat numbers override to bold/black via font-bold / font-black Tailwind utilities. */
   .font-number {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-family: "Helvetica Now", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
     font-variant-numeric: tabular-nums;
   }
 }
