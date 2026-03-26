@@ -270,7 +270,7 @@ export default function Cranes() {
                   transition={{ duration: 0.35, delay: index * 0.04 }}
                   className="group bg-card border border-border hover:border-primary/40 transition-all duration-300 overflow-hidden"
                 >
-                  <div className="flex flex-col lg:flex-row">
+                  <div className={`flex flex-col ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"}`}>
                     {/* Image — left 40% on desktop */}
                     <div className="relative w-full lg:w-[40%] aspect-[4/3] lg:aspect-auto lg:min-h-[320px] flex-shrink-0 overflow-hidden">
                       <img
