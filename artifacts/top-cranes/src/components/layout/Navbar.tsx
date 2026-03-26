@@ -13,6 +13,7 @@ const navLinks = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services" },
   { name: "Equipment", path: "/equipment" },
+  { name: "Cranes", path: "/cranes" },
   { name: "Projects", path: "/gallery" },
   { name: "About Us", path: "/about" },
   { name: "Contact", path: "/contact" },
