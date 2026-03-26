@@ -453,7 +453,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center text-xs font-bold tracking-[0.25em] text-white/30 uppercase mb-10"
+          className="text-center text-sm sm:text-base font-bold tracking-[0.2em] text-white/40 uppercase mb-12"
         >
           Trusted by UAE's Leading Developers &amp; Authorities
         </motion.p>
@@ -467,31 +467,31 @@ export default function Home() {
           {/* The scrolling row — duplicated for seamless loop */}
           <div className="animate-marquee flex items-center gap-0">
             {[
-              { src: `${import.meta.env.BASE_URL}images/logo-emaar.png`,   alt: "Emaar Properties",                 w: 100 },
-              { src: `${import.meta.env.BASE_URL}images/logo-arabtec.png`, alt: "Arabtec Construction",             w: 110 },
-              { src: `${import.meta.env.BASE_URL}images/logo-damac.png`,   alt: "DAMAC Properties",                 w: 130 },
-              { src: `${import.meta.env.BASE_URL}images/logo-nakheel.png`, alt: "Nakheel",                         w: 90  },
-              { src: `${import.meta.env.BASE_URL}images/logo-aldar.png`,   alt: "Aldar Properties",                w: 90  },
-              { src: `${import.meta.env.BASE_URL}images/logo-rta.png`,     alt: "Roads & Transport Authority",     w: 120 },
-              { src: `${import.meta.env.BASE_URL}images/logo-dewa.png`,    alt: "Dubai Electricity & Water Authority", w: 90 },
+              { src: `${import.meta.env.BASE_URL}images/logo-emaar.png`,   alt: "Emaar Properties",                    w: 140 },
+              { src: `${import.meta.env.BASE_URL}images/logo-arabtec.png`, alt: "Arabtec Construction",                w: 150 },
+              { src: `${import.meta.env.BASE_URL}images/logo-damac.png`,   alt: "DAMAC Properties",                    w: 180 },
+              { src: `${import.meta.env.BASE_URL}images/logo-nakheel.png`, alt: "Nakheel",                            w: 120 },
+              { src: `${import.meta.env.BASE_URL}images/logo-aldar.png`,   alt: "Aldar Properties",                   w: 120 },
+              { src: `${import.meta.env.BASE_URL}images/logo-rta.png`,     alt: "Roads & Transport Authority",        w: 160 },
+              { src: `${import.meta.env.BASE_URL}images/logo-dewa.png`,    alt: "Dubai Electricity & Water Authority", w: 120 },
               /* duplicate for seamless loop */
-              { src: `${import.meta.env.BASE_URL}images/logo-emaar.png`,   alt: "Emaar Properties",                 w: 100 },
-              { src: `${import.meta.env.BASE_URL}images/logo-arabtec.png`, alt: "Arabtec Construction",             w: 110 },
-              { src: `${import.meta.env.BASE_URL}images/logo-damac.png`,   alt: "DAMAC Properties",                 w: 130 },
-              { src: `${import.meta.env.BASE_URL}images/logo-nakheel.png`, alt: "Nakheel",                         w: 90  },
-              { src: `${import.meta.env.BASE_URL}images/logo-aldar.png`,   alt: "Aldar Properties",                w: 90  },
-              { src: `${import.meta.env.BASE_URL}images/logo-rta.png`,     alt: "Roads & Transport Authority",     w: 120 },
-              { src: `${import.meta.env.BASE_URL}images/logo-dewa.png`,    alt: "Dubai Electricity & Water Authority", w: 90 },
+              { src: `${import.meta.env.BASE_URL}images/logo-emaar.png`,   alt: "Emaar Properties",                    w: 140 },
+              { src: `${import.meta.env.BASE_URL}images/logo-arabtec.png`, alt: "Arabtec Construction",                w: 150 },
+              { src: `${import.meta.env.BASE_URL}images/logo-damac.png`,   alt: "DAMAC Properties",                    w: 180 },
+              { src: `${import.meta.env.BASE_URL}images/logo-nakheel.png`, alt: "Nakheel",                            w: 120 },
+              { src: `${import.meta.env.BASE_URL}images/logo-aldar.png`,   alt: "Aldar Properties",                   w: 120 },
+              { src: `${import.meta.env.BASE_URL}images/logo-rta.png`,     alt: "Roads & Transport Authority",        w: 160 },
+              { src: `${import.meta.env.BASE_URL}images/logo-dewa.png`,    alt: "Dubai Electricity & Water Authority", w: 120 },
             ].map((logo, i) => (
               <div
                 key={i}
-                className="flex-shrink-0 flex items-center justify-center px-10 sm:px-14 group"
+                className="flex-shrink-0 flex items-center justify-center px-12 sm:px-16 group"
               >
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  style={{ width: logo.w, height: 64, objectFit: "contain" }}
-                  className="grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 select-none"
+                  style={{ width: logo.w, height: 88, objectFit: "contain", mixBlendMode: "screen" }}
+                  className="opacity-50 group-hover:opacity-100 transition-all duration-500 select-none"
                   draggable={false}
                 />
               </div>
